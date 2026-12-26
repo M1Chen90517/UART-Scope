@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; img-src 'self' data:; style-src 'self'">
+  <title>UART Scope · 串口波形分析</title>
+  <link rel="stylesheet" href="web/style.css">
+  <script src="web/decoder.js" defer></script>
+  <script src="web/demo.js" defer></script>
+  <script src="web/app.js" defer></script>
+</head>
+<body>
+<header>
+ <div class="wrap bar">
+   <h1><svg width="39" height="30" viewBox="0 0 39 30" aria-hidden="true"><path d="M1 21H9V5H19V25H29V11H38" fill="none" stroke="currentColor" stroke-width="4"/></svg> UART <span>Scope</span></h1>
+   <div class="local">离线模式 <span>无数据上传</span></div>
+   <button id="reset">仿真示例</button><button id="compose">生成波形</button>
+   <button class="primary" id="open">＋ 导入 CSV</button><input type="file" id="file" accept=".csv,.txt" hidden>
+ </div>
+</header>
+<main class="wrap">
+ <section id="generator" hidden>
+  <form id="generate"><label>发送文本 <input id="payload" value="Hello FPGA!" maxlength="128" required></label>
+  <label>发送波特率 <input id="tx" type="number" value="115200" min="50" max="5000000" required></label>
+  <label><input type="checkbox" id="fault"> 中间一帧停止位置低</label>
+  <button class="primary">生成并加载</button><button id="download" type="button">下载当前采样</button></form>
+ </section>
+ <div class="controls">
+  <div><strong id="name"></strong> <span id="source"></span></div>
+  <div class="settings"><span>8N1 · LSB first</span>
+   <label>接收波特率 <input id="baud" type="number" list="rates" step="1" min="50" max="5000000" value="115200"></label><datalist id="rates"></datalist>
+   <button id="estimate" title="按边沿间隔猜测常用波特率，并重新解码">估算</button>
+  </div>
+ </div>
+ <p role="status" id="notice" hidden></p>
+ <section class="scope">
+  <div class="strip">
+   <strong>RX <span>/</span> <span id="frameId"></span></strong>
+   <span class="legend">● 采样点</span>
+   <span id="period"></span>
+   <button id="prev" aria-label="上一事件">←</button><button id="next" aria-label="下一事件">→</button>
+  </div>
+  <div class="plot" tabindex="0" aria-label="波形，可横向滚动"><svg id="wave" viewBox="0 0 1100 212" role="img"></svg></div>
+  <div class="hint" id="detail" aria-live="polite"></div>
+ </section>
+ <div class="results">
+  <section class="events">
+   <div class="title"><h2>解码记录</h2><span id="count"></span><label><input id="errors" type="checkbox"> 仅异常</label>
+    <button id="export">导出 CSV ↓</button>
+   </div>
+   <div class="list"><table><thead><tr><th>#</th><th>起点 / μs</th><th>HEX</th><th>ASCII</th><th>状态</th></tr></thead><tbody id="rows"></tbody></table></div>
+   <div id="pages" hidden><button id="back">上一页</button><span id="pageInfo"></span><button id="more">下一页</button></div>
+  </section>
+  <aside>
+    <h2>接收缓冲区</h2><p id="buffer" class="mono"></p>
+    <div class="stats" id="stats"></div>
+    <p id="bytes" class="mono"></p>
+    <small>仅显示有效字节。不可打印的 ASCII 用 · 标记。</small>
+    <details><summary>CSV 格式与采样规则</summary>
+     <p>两列数字，首行为 time_us,rx。第一列也可用 time_ns、time_ms、time_s 或 Time [s]。第二列为 0 或 1。</p>
+     <pre>time_us,rx
+0,1
+10,0
+88.125,1
+100,1</pre>
+     <p>时间严格递增，记录边沿或等间隔采样均可。先记录空闲高电平，末行标明采集终点。上例按 115200 baud 解出 0x00。</p>
+    </details>
+  </aside>
+ </div>
+ <footer>UART SCOPE　/　M1Chen90517 <span>8 数据位 · 无校验 · 1 停止位</span></footer>
+</main>
+</body>
+</html>

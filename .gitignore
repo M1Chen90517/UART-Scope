@@ -1,0 +1,13 @@
+build/
+db/
+incremental_db/
+output_files/
+work/
+*.qws
+*.wlf
+*.log
+*.vcd
+transcript
+tb_script/*.csv
+tb_script/*.out
+.DS_Store

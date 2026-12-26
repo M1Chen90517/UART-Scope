@@ -1,0 +1,67 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#0c1016;--panel:#131922;--line:#293443;--text:#e8edf6;--muted:#a3b0c1;--green:#a6ed86;--red:#ff957f;--gold:#f6c879;--mono:Consolas,monospace}
+body{margin:0;background:var(--bg);color:var(--text);font:14px/1.55 "Microsoft YaHei",system-ui,sans-serif}
+.wrap{width:min(1180px,93%);margin:auto}
+header{border-bottom:1px solid var(--line)}
+.bar,.controls,.settings,.strip,.title,.hint,form,footer,.stats,#pages:not([hidden]){display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{padding:18px 0}
+h1,h2,p{margin:0}
+h1{display:flex;align-items:center;font:700 25px/1.1 var(--mono);letter-spacing:-1px;margin-right:14px}
+h1 svg{margin-right:12px;color:var(--green)}
+h1 span{font-weight:400;color:var(--green)}
+h2{font-size:16px}
+.local{margin-right:auto;color:var(--green);font-size:12px}
+.local span{margin-left:8px}
+button,input:not([type=checkbox]){font:inherit;padding:7px 13px;border-radius:6px;color:inherit;background:#1a222e;border:1px solid #334052}
+input[type=number]{width:115px;font-family:var(--mono)}
+button,summary,input[type=checkbox]{cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+button:not(:disabled):hover{border-color:var(--green)}
+button.primary{background:var(--green);color:#0c2116;font-weight:700;border-color:var(--green)}
+:focus-visible{outline:2px solid #78c2ff;outline-offset:2px}
+input{accent-color:var(--green)}
+.local span,#source,.settings span,small,footer,.strip,#count,#pages,th,details p{color:var(--muted)}
+#generator{margin-top:18px}
+form{gap:16px;padding:16px}
+.controls{justify-content:space-between;padding:20px 0}
+#name{font:700 16px var(--mono);overflow-wrap:anywhere}
+#source,.settings span{font-size:13px;margin:0 8px}
+.settings label,form label{display:flex;align-items:center;gap:8px}
+#notice{color:var(--gold);padding:0 0 14px}
+section,aside{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel)}
+.scope{background:#101720}
+.strip,.title{padding:13px 20px}
+.strip strong,.mono,.strip,.stats,pre,#count{font-family:var(--mono)}
+.strip strong{margin-right:auto;color:var(--text);font-size:16px}
+.strip strong span:first-child{color:#607084}
+.strip button{font-size:17px;line-height:1;padding:6px 11px}
+.legend{color:var(--green);margin-right:12px}
+.plot{padding:0 16px;overflow-x:auto}
+#wave{width:100%;min-width:760px;display:block;font:15px var(--mono)}
+.hint{padding:14px 20px;min-height:56px;border-top:1px solid var(--line);background:#171f2a}
+.bad{color:var(--red)}
+.ok{color:var(--green)}
+.warn{color:var(--gold)}
+.results{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(290px,1fr);gap:18px;margin-top:18px;align-items:start}
+.title label{margin-left:auto}
+.title button,#pages button{padding:4px 10px;font-size:13px}
+.list{overflow:auto;max-height:385px}
+table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left}
+th,td{padding:7px 19px;border-top:1px solid var(--line)}
+th{background:#18202b;position:sticky;top:0;font-size:12px;font-weight:500}
+td:not(:last-child){font:15px var(--mono)}
+td button{font:inherit;background:none;border:0;padding:2px 4px;color:#bbd7f4;text-decoration:underline}
+tbody tr[data-id]{cursor:pointer}
+tbody tr:hover{background:#1c2733}
+tr.selected{background:#223041;box-shadow:inset 3px 0 #8ac2fb}
+#pages{padding:10px;justify-content:center}
+aside{padding:17px 20px}
+#buffer,#bytes{overflow-wrap:anywhere;max-height:140px;overflow:auto}
+#buffer{font-size:26px;color:var(--green);margin:10px 0;white-space:pre-wrap}
+.stats{font-size:13px;gap:15px;border-block:1px solid var(--line);padding:13px 0}
+#bytes{margin:16px 0 6px;line-height:1.8}
+details{margin-top:18px;border-top:1px solid var(--line);padding-top:12px}
+details p{margin-top:10px}
+footer{justify-content:space-between;padding:22px 0;font:12px var(--mono)}
+@media(max-width:860px){.results{grid-template-columns:1fr}.local{display:none}h1{margin-right:auto}.bar{gap:6px}.settings span{display:none}td,th{padding:7px 10px}}
+@media(max-width:560px){h1{width:100%;margin:0 0 7px}.strip,.title,.hint{padding:12px}.legend{display:none}.title label{margin-left:0}.bar button{font-size:13px;padding:7px 10px}#source{display:block;margin:4px 0}.plot{padding:0}.controls{padding:13px 0}#count{margin-right:auto}td,th{padding:6px 7px}.strip{font-size:12px;gap:5px}.strip strong{font-size:13px}}
